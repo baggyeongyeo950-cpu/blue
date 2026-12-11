@@ -46,7 +46,7 @@ button{ font-family:inherit; }
 
 .lock-card{
   width:100%; max-width:352px;
-  padding:26px 22px 18px;
+  padding:26px 22px 24px;
   border-radius:26px;
   background:rgba(255,255,255,.045);
   border:1px solid rgba(255,255,255,.10);
@@ -101,7 +101,7 @@ button{ font-family:inherit; }
 .keypad button:hover{ background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.2); }
 .keypad button:active{ transform:scale(.96); background:rgba(255,255,255,.16); }
 .keypad button.fn{ font-size:13px; font-weight:700; color:#a9bcdd; letter-spacing:.02em; }
-.lock-foot{ margin:18px 0 0; font-size:11px; color:#6c81a6; }
+.lock-foot{ margin:16px 0 0; font-size:11px; color:#6c81a6; }
 
 /* ────────── 앱 껍데기 ────────── */
 .app{ display:flex; min-height:100vh; align-items:flex-start; }
