@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="googlebot" content="noindex, nofollow" />
+<meta name="referrer" content="no-referrer" />
+<meta name="theme-color" content="#0b1220" />
+<title>땅끝 해남 컨트롤 타워</title>
+<meta name="description" content="AI 에이전트 파트너스 | 땅끝 해남 컨트롤 타워" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%232f6bff'/%3E%3Crect x='14' y='14' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3Crect x='35' y='14' width='15' height='15' rx='4' fill='%23ffffff' opacity='.55'/%3E%3Crect x='14' y='35' width='15' height='15' rx='4' fill='%23ffffff' opacity='.55'/%3E%3Crect x='35' y='35' width='15' height='15' rx='4' fill='%23ffffff'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ── PIN 잠금 화면 ───────────────────────────────────────── -->
+<div class="lock" id="lockScreen">
+  <div class="lock-card" id="lockCard">
+    <div class="lock-mark" aria-hidden="true">
+      <svg viewBox="0 0 64 64" width="52" height="52">
+        <defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#5b8cff"/><stop offset="1" stop-color="#14b8a6"/>
+        </linearGradient></defs>
+        <rect width="64" height="64" rx="18" fill="url(#lg)"/>
+        <rect x="15" y="15" width="14" height="14" rx="4" fill="#fff"/>
+        <rect x="35" y="15" width="14" height="14" rx="4" fill="#fff" opacity=".5"/>
+        <rect x="15" y="35" width="14" height="14" rx="4" fill="#fff" opacity=".5"/>
+        <rect x="35" y="35" width="14" height="14" rx="4" fill="#fff"/>
+      </svg>
+    </div>
+    <p class="lock-sub">AI 에이전트 파트너스</p>
+    <h1>땅끝 해남<br />컨트롤 타워</h1>
+    <p class="lock-hint" id="lockHint">4자리 PIN을 눌러 주세요</p>
+
+    <div class="pin-dots" id="pinDots" aria-hidden="true">
+      <span></span><span></span><span></span><span></span>
+    </div>
+
+    <div class="keypad" id="keypad" role="group" aria-label="PIN 키패드">
+      <button type="button" data-key="1">1</button>
+      <button type="button" data-key="2">2</button>
+      <button type="button" data-key="3">3</button>
+      <button type="button" data-key="4">4</button>
+      <button type="button" data-key="5">5</button>
+      <button type="button" data-key="6">6</button>
+      <button type="button" data-key="7">7</button>
+      <button type="button" data-key="8">8</button>
+      <button type="button" data-key="9">9</button>
+      <button type="button" class="fn" data-act="clear">지우기</button>
+      <button type="button" data-key="0">0</button>
+      <button type="button" class="fn" data-act="enter">입장</button>
+    </div>
+
+    <p class="lock-foot">이 대시보드는 나만 보는 개인 화면입니다.</p>
+  </div>
+</div>
+
+<!-- ── 대시보드 본문 ───────────────────────────────────────── -->
+<div class="app" id="app" hidden>
+
+  <header class="chrome">
+    <button type="button" class="brand" id="brandBtn" title="첫 화면(홈)으로">
+      <span class="mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+          <rect x="3" y="3" width="7.5" height="7.5" rx="2" fill="#fff"/>
+          <rect x="13.5" y="3" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/>
+          <rect x="3" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff" opacity=".55"/>
+          <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2" fill="#fff"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-sub">AI 에이전트 파트너스</span>
+        <span class="brand-title">땅끝 해남 컨트롤 타워</span>
+      </span>
+    </button>
+
+    <nav class="nav" id="nav" aria-label="메뉴">
+      <button type="button" data-view="home" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5 12 4l8 6.5"/><path d="M6 9.8V20h12V9.8"/><path d="M10 20v-5.5h4V20"/></svg>
+        <span>홈</span>
+      </button>
+      <button type="button" data-view="calendar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3.5v3M16 3.5v3M3.5 10h17"/></svg>
+        <span>캘린더</span>
+      </button>
+      <button type="button" data-view="drive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 8.2a2.5 2.5 0 0 1 2.5-2.5h3.2l2 2.4h6.8a2.5 2.5 0 0 1 2.5 2.5v7.2a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5z"/></svg>
+        <span>드라이브</span>
+      </button>
+      <button type="button" data-view="memo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5h9.5L19 9v10.5a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1z"/><path d="M14 4.5V9h4.5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg>
+        <span>메모 · 할 일</span>
+      </button>
+    </nav>
+
+    <div class="chrome-foot">
+      <p class="today-mini" id="sideToday">—</p>
+      <button type="button" class="lock-btn" id="lockBtn" title="화면 잠그기">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg>
+        <span>잠금</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main" id="main">
+
+    <!-- 홈 -->
+    <section class="view active" id="view-home">
+      <div class="hero">
+        <p class="hero-date" id="heroDate">—</p>
+        <h2 id="heroGreet">안녕하세요</h2>
+        <p id="heroLine">오늘의 컨트롤 타워입니다.</p>
+        <div class="hero-meta" id="heroMeta"></div>
+      </div>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="home-grid">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>일정 한눈에 보기</h3>
+            <button type="button" class="link-btn" data-view="calendar">전체 보기 →</button>
+          </div>
+          <div id="homeEvents" class="list"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>빠른 바로가기</h3></div>
+          <div class="quick" id="quickLinks"></div>
+          <div class="panel-note" id="homeTodoNote"></div>
+        </div>
+      </div>
+
+      <div class="panel wide">
+        <div class="panel-head">
+          <h3>드라이브 주요 문서</h3>
+          <button type="button" class="link-btn" data-view="drive">전체 보기 →</button>
+        </div>
+        <div id="homeFiles" class="mini-files"></div>
+      </div>
+
+      <p class="updated" id="updatedLine"></p>
+    </section>
+
+    <!-- 캘린더 -->
+    <section class="view" id="view-calendar">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Google 캘린더</p>
+          <h2>내 일정</h2>
+          <p class="page-sub" id="calSub">—</p>
+        </div>
+        <a class="btn ghost" href="https://calendar.google.com/calendar/r" target="_blank" rel="noopener noreferrer">캘린더 열기 ↗</a>
+      </div>
+      <div class="panel">
+        <div class="list" id="calList"></div>
+      </div>
+      <div class="panel note-panel">
+        <p>이 화면은 캘린더에 등록된 일정을 요약해 보여 줍니다. 새 일정을 넣거나 바꾸실 때는 구글 캘린더에서 하시면 되고, 대시보드 목록은 다음 갱신 때 함께 맞춰집니다.</p>
+      </div>
+    </section>
+
+    <!-- 드라이브 -->
+    <section class="view" id="view-drive">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">Google 드라이브</p>
+          <h2>주요 시트 · 문서</h2>
+          <p class="page-sub" id="driveSub">—</p>
+        </div>
+        <a class="btn ghost" href="https://drive.google.com/drive/my-drive" target="_blank" rel="noopener noreferrer">드라이브 열기 ↗</a>
+      </div>
+      <div class="files" id="fileList"></div>
+      <div class="panel note-panel">
+        <p id="driveNote">문서를 누르면 새 창에서 열립니다. 내 구글 계정으로 로그인되어 있어야 열리며, 이 대시보드는 문서 내용을 저장하지 않습니다.</p>
+      </div>
+    </section>
+
+    <!-- 메모 -->
+    <section class="view" id="view-memo">
+      <div class="page-head">
+        <div>
+          <p class="eyebrow">나만의 공간</p>
+          <h2>빠른 메모 · 할 일</h2>
+          <p class="page-sub">이 브라우저에만 저장됩니다. 다른 기기와는 자동으로 맞춰지지 않아요.</p>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="panel">
+          <div class="panel-head"><h3>메모</h3><span class="count" id="memoCount"></span></div>
+          <div class="field">
+            <input type="text" id="memoInput" placeholder="짧게 적어 두고 싶은 내용" maxlength="400" />
+            <button type="button" class="btn" id="memoAdd">추가</button>
+          </div>
+          <div class="memos" id="memoList"></div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head"><h3>할 일</h3><span class="count" id="todoCount"></span></div>
+          <div class="field">
+            <input type="text" id="todoInput" placeholder="오늘 할 일을 적어 두세요" maxlength="200" />
+            <button type="button" class="btn" id="todoAdd">추가</button>
+          </div>
+          <div class="progress"><span id="todoBar"></span></div>
+          <div class="todos" id="todoList"></div>
+          <button type="button" class="btn ghost small" id="todoClear">완료한 일 지우기</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <span>AI 에이전트 파트너스 · 땅끝 해남 컨트롤 타워</span>
+      <span>PIN 잠금은 화면 보호용이며, 실시간 보안 장치는 아닙니다.</span>
+    </footer>
+  </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
