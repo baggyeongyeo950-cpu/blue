@@ -23,6 +23,8 @@ styles.css                 디자인 (PC: 왼쪽 사이드바 / 모바일: 상�
 app.js                     잠금 화면·화면 전환·데이터 표시·메모 저장
 data.json                  화면에 보여 줄 내용 (일정, 문서 목록, 바로가기)
 robots.txt                 검색엔진 차단
+manifest.webmanifest       휴대폰 홈 화면에 추가할 때 쓰는 설정
+icon.svg                   앱 아이콘
 scripts/sources.json       대시보드에 올릴 문서 목록 (이름·설명·링크 허용 여부)
 scripts/update-data.py     data.json 자동 갱신 스크립트
 ```
@@ -52,6 +54,7 @@ git add -A && git commit -m "데이터 갱신" && git push
 - 문서 이름에 다른 사람 성함이 들어 있으면 `scripts/sources.json` 의 `name` 에서 줄여 씁니다(스크립트가 그 이름으로만 출력합니다).
 - 함께 쓰는 문서나 "링크가 있는 사람 모두" 공개된 문서는 `allowLink: false` 로 두어 링크를 싣지 않습니다.
 - `scripts/update-data.py` 는 `sources.json` 에 없는 새 파일을 발견하면 화면에 넣지 않고 목록만 알려 줍니다. 검토 후 직접 추가하세요.
+- 일정 제목에 전화번호·이메일처럼 보이는 값이 들어 있으면 스크립트가 자동으로 `(연락처 숨김)` 으로 바꿉니다.
 
 ## 잠금 화면
 

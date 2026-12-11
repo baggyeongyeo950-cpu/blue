@@ -292,7 +292,7 @@
 
     $('#heroLine').textContent = next
       ? '다음 일정은 ' + relative(next.date) + ' · ' + next.title + ' 입니다.'
-      : '등록된 일정 중 다가오는 일정은 없습니다. 오늘 하루도 차분히 시작해 보세요.';
+      : '다가오는 일정은 아직 없습니다. 새 일정을 넣으시면 여기에 함께 보입니다.';
 
     $('#heroMeta').innerHTML =
       '<span class="pill">등록 일정 <b>' + evs.length + '건</b></span>' +
@@ -300,7 +300,7 @@
       '<span class="pill">남은 할 일 <b>' + openTodos + '개</b></span>';
 
     var stats = [
-      { k: '다가오는 일정', v: up.length ? up.length + '건' : '없음', c: next ? relative(next.date) + ' · ' + next.title : '새 일정을 넣어 보세요', ic: 'blue', svg: '<path d="M12 7v5l3.2 1.8"/><circle cx="12" cy="12" r="8.2"/>' },
+      { k: '다가오는 일정', v: up.length + '건', c: next ? relative(next.date) + ' · ' + next.title : '새 일정을 넣어 보세요', ic: 'blue', svg: '<path d="M12 7v5l3.2 1.8"/><circle cx="12" cy="12" r="8.2"/>' },
       { k: '등록된 일정', v: evs.length + '건', c: '올해 캘린더 기준', ic: 'teal', svg: '<rect x="4" y="5.5" width="16" height="14" rx="3"/><path d="M8 3.5v3M16 3.5v3M4 10h16"/>' },
       { k: '드라이브 문서', v: files().length + '개', c: '주요 시트 · 문서', ic: 'amber', svg: '<path d="M3.5 8.2a2.5 2.5 0 0 1 2.5-2.5h3.2l2 2.4h6.8a2.5 2.5 0 0 1 2.5 2.5v7.2a2.5 2.5 0 0 1-2.5 2.5H6a2.5 2.5 0 0 1-2.5-2.5z"/>' },
       { k: '오늘의 할 일', v: openTodos + '개', c: todos().length ? '완료 ' + (todos().length - openTodos) + ' / 전체 ' + todos().length : '메모 화면에서 추가', ic: 'rose', svg: '<path d="M5 12.5l4.2 4.2L19 7"/>' }

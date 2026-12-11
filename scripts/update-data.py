@@ -30,6 +30,20 @@ DATA = os.path.join(ROOT, "data.json")
 
 KST = dt.timezone(dt.timedelta(hours=9))
 
+# 공개 저장소로 나가면 안 되는 값이 일정 제목에 섮여 있을 때를 막는 안전장치.
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w.-]+\.\w+")
+PHONE_RE = re.compile(r"0\d{1,2}[-.\s]?\d{3,4}[-.\s]?\d{4}")
+MASK = "(연락처 숨김)"
+MASKED = []
+
+
+def safe_text(text):
+    out = EMAIL_RE.sub(MASK, text)
+    out = PHONE_RE.sub(MASK, out)
+    if out != text:
+        MASKED.append(text)
+    return out
+
 
 def gog(*args):
     cmd = ["gog", "--readonly"] + list(args)
@@ -67,8 +81,8 @@ def fetch_events():
         timed = "dateTime" in s
         events.append({
             "date": date,
-            "title": summary,
-            "note": s.get("dateTime", "")[11:16] if timed else "종일 일정",
+            "title": safe_text(summary),
+            "note": safe_text(s.get("dateTime", "")[11:16]) if timed else "종일 일정",
         })
     events.sort(key=lambda e: e["date"])
     return events
@@ -131,6 +145,11 @@ def main():
         with open(DATA, "w", encoding="utf-8") as fh:
             fh.write(text)
         print(f"data.json 갱신 완료 · 일정 {len(events)}건 · 문서 {len(files)}개")
+
+    if MASKED:
+        print("\n[자동 가림] 일정 내용에서 연락처로 보이는 값을 숨겼습니다:", file=sys.stderr)
+        for m in MASKED:
+            print(f"  - {m}", file=sys.stderr)
 
     if unknown:
         print("\n[검토 필요] sources.json 에 없는 드라이브 파일이 있습니다. 공개해도 되는지 확인한 뒤"

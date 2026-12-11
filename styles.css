@@ -141,6 +141,7 @@ button{ font-family:inherit; }
   display:block; margin-top:2px; font-size:15px; font-weight:800;
   color:#fff; letter-spacing:-.02em; white-space:nowrap;
 }
+.bt-short{ display:none; }
 
 .nav{ display:flex; flex-direction:column; gap:5px; flex:1 1 auto; min-height:0; }
 .nav button{
@@ -526,6 +527,12 @@ input[type="text"]:focus{
   .ev{ gap:11px; }
   .ev-date{ flex-basis:50px; width:50px; }
   .foot{ font-size:11px; }
+}
+
+@media (max-width: 480px){
+  .bt-long{ display:none; }
+  .bt-short{ display:inline; }
+  .brand-title{ font-size:12.5px; }
 }
 
 @media (max-width: 380px){
