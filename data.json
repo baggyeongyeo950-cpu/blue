@@ -3,7 +3,7 @@
     "brandSub": "AI 에이전트 파트너스",
     "brandTitle": "땅끝 해남 컨트롤 타워"
   },
-  "updatedAt": "2026-12-13T08:04:19+09:00",
+  "updatedAt": "2026-12-13T20:04:31+09:00",
   "calendar": {
     "calendarName": "내 캘린더",
     "events": [
@@ -50,7 +50,7 @@
         "type": "spreadsheet",
         "category": "시트",
         "note": "거래처 작물 시트 · 원본 문서명에 성함이 들어 있어 대시보드에서는 줄여 표시합니다.",
-        "modified": "2026.12.12",
+        "modified": "2026.12.13",
         "url": "https://docs.google.com/spreadsheets/d/1vtyIQJVLTvAHq9mLwjsu4oRiT_IBmczXEpthp3xdcBc/edit"
       },
       {
